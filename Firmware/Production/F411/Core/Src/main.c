@@ -122,11 +122,20 @@ static double angle3 = 0.0;
 static double angle4 = 0.0;
 static double angle5 = 0.0;
 
-static double offset1 = 0.4;
-static double offset2 = 106.15;
-static double offset3 = -160.9+90;
-static double offset4 = -84.9;
-static double offset5 = 0.73;
+// offsets for telemanipulator #1
+//static double offset1 = 0.4;
+//static double offset2 = 106.15;
+//static double offset3 = -160.9+90;
+//static double offset4 = -84.9;
+//static double offset5 = 0.73;
+
+// offsets for telemanipulator #2
+static double offset1 = -3.16;
+static double offset2 = -0.9;
+static double offset3 = -45.0+90;
+static double offset4 = 10.0;
+static double offset5 = 158.81;
+
 
 float tcp_x = 0.0;
 float tcp_z = 0.0;
@@ -906,7 +915,7 @@ void StartSensorTask(void *argument)
 	}
 
 	angle4_temp = -angle4_raw - offset4;
-	if (angle4_raw >= -45){
+	if (angle4_raw >= -105){ // this was -45 for telemanipulator #1
 		angle4 = angle4_temp;
 	}
 	else{
